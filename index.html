@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Toolbox - 实用工具箱</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;padding:20px;
+  font-family:Arial,sans-serif;
+  background:#f4f6f9;color:#222
+}
+.container{
+  max-width:650px;margin:30px auto;
+  background:white;padding:24px;
+  border-radius:16px;
+  box-shadow:0 4px 18px #00000012
+}
+h1{color:#176b45}
+textarea{
+  width:100%;height:180px;padding:14px;
+  border:1px solid #ccc;border-radius:10px;
+  font-size:16px;resize:vertical
+}
+button{
+  padding:12px 18px;margin:8px 5px 8px 0;
+  border:0;border-radius:8px;
+  background:#16834b;color:white;
+  font-size:15px;cursor:pointer
+}
+button.secondary{background:#555}
+#result{
+  background:#f1f5f2;padding:15px;
+  border-radius:10px;min-height:60px;
+  white-space:pre-wrap;overflow-wrap:anywhere
+}
+.info{color:#666;font-size:14px}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>AI Toolbox</h1>
+<p>简单实用的中文文本处理工具</p>
+
+<h3>输入文本</h3>
+<textarea id="input" placeholder="请在这里输入或粘贴文字..."></textarea>
+
+<p class="info" id="count">字符数：0</p>
+
+<button onclick="countText()">统计字数</button>
+<button onclick="removeSpaces()">清理多余空格</button>
+<button onclick="removeBlank()">删除空白行</button>
+<button class="secondary" onclick="clearText()">清空</button>
+
+<h3>处理结果</h3>
+<div id="result">处理后的文字将显示在这里</div>
+
+<button onclick="copyResult()">复制处理结果</button>
+
+<p class="info">AI Toolbox · Open Source Project</p>
+</div>
+
+<script>
+const input=document.getElementById("input");
+const result=document.getElementById("result");
+
+function countText(){
+  const text=input.value;
+  const count=text.replace(/\s/g,"").length;
+  document.getElementById("count").textContent=
+    "字符数："+count+"（不含空白字符）";
+  result.textContent="统计完成，共 "+count+" 个字符";
+}
+
+function removeSpaces(){
+  result.textContent=input.value
+    .split("\n")
+    .map(line=>line.replace(/[ \t]+/g," ").trim())
+    .join("\n");
+}
+
+function removeBlank(){
+  result.textContent=input.value
+    .split("\n")
+    .filter(line=>line.trim()!=="")
+    .join("\n");
+}
+
+function clearText(){
+  input.value="";
+  result.textContent="处理后的文字将显示在这里";
+  document.getElementById("count").textContent="字符数：0";
+}
+
+async function copyResult(){
+  try{
+    await navigator.clipboard.writeText(result.textContent);
+    alert("复制成功！");
+  }catch(e){
+    alert("复制失败，请手动选择文字复制");
+  }
+}
+</script>
+</body>
+</html>
