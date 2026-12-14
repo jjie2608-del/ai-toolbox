@@ -1,2 +1,49 @@
-# ai-toolbox
-A collection of practical AI-powered tools and utilities for everyday tasks.
+# AI Toolbox
+
+一个简单、实用、免费的中文在线工具箱。
+
+## 项目介绍
+
+AI Toolbox 是一个面向日常使用的
+轻量级网页工具集合，无需安装软件，
+打开浏览器即可使用。
+
+## 当前功能
+
+- 中文文本字符统计
+- 清理多余空格
+- 删除空白行
+- 一键清空文本
+- 复制处理结果
+
+## 在线体验
+
+https://jjie2608-del.github.io/ai-toolbox/
+
+## 使用方法
+
+1. 打开在线网页
+2. 输入或粘贴文本
+3. 选择需要的处理功能
+4. 查看并复制处理结果
+
+## 技术说明
+
+- HTML
+- CSS
+- JavaScript
+- GitHub Pages
+
+## 后续计划
+
+- 中英文字符统计优化
+- 英文大小写转换
+- 重复文本删除
+- JSON 格式化
+- Base64 编码与解码
+- URL 编码与解码
+
+## 项目维护
+
+本项目持续更新，欢迎提交建议、
+反馈问题和参与改进。
